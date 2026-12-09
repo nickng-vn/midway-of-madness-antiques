@@ -60,7 +60,8 @@ addEventListener("resize",drawLines);
 function card(n){
   const q=qty(n),alts=ALTS(n),acc={};flat(n,q,9,n,acc,true);
   const ks=Object.keys(acc),on=ks.filter(k=>S.owned[k]).length;
-  return `<article class=pc><header data-hn="${n}">${img(icon(n),n)}<div class=ti><h3>${n}</h3><span class=cost>${g(COST[n]*q)} gold${q>1?` · ${q} × ${g(COST[n])}`:""}</span></div>
+  const no=!canMake(S.hero,n);
+  return `<article class="pc${no?" nomake":""}">${no?`<p class=warn>Not in ${S.hero}'s antique pool: ${S.hero} can't build this.</p>`:""}<header data-hn="${n}">${img(icon(n),n)}<div class=ti><h3>${n}</h3><span class=cost>${g(COST[n]*q)} gold${q>1?` · ${q} × ${g(COST[n])}`:""}</span></div>
   <div class=qty><button data-q="${n}" data-d="-1" aria-label="Fewer ${n}">−</button><output>${q}</output><button data-q="${n}" data-d="1" aria-label="More ${n}">+</button></div>
   <button class=rm data-rm="${n}" aria-label="Remove ${n}">✕</button></header>
   ${alts.length>1?`<label class=opt>Build option <select data-o="${n}">${alts.map((a,i)=>`<option value=${i} ${i==opt(n)?"selected":""}>${a.split("+").map(p=>/^R\d/.test(p)?"Recipe "+g(+p.slice(1)):p).join(" + ")}</option>`).join("")}</select></label>`:""}
@@ -71,9 +72,18 @@ function card(n){
 function srow(e,k){
   return `<label class=pr><input type=checkbox data-ks="${k}" ${S.owned[k]?"checked":""}>${img(e.scroll?U+X.Recipe:src(e.name),e.name)}<span><b>${e.n>1?e.n+"× ":""}${e.label||e.name}</b>${e.cost?` <em>${g(e.cost)}g</em>`:""}<small>for ${[...e.f].join(", ")}</small></span></label>`;
 }
+function heroUI(){
+  const hs=$("hs");
+  if(!hs.options.length)hs.innerHTML=`<option value="">All heroes</option>`+HEROES.map(h=>`<option value="${h}">${h} (${heroCount(h)} antiques)</option>`).join("");
+  if(!HEROES.includes(S.hero))S.hero="";
+  hs.value=S.hero;
+  const n=ALL.filter(o=>canMake(S.hero,o.n)).length,bad=S.plan.filter(x=>!canMake(S.hero,x)).length;
+  $("hn").textContent=S.hero?`Showing ${n} of ${ALL.length} items ${S.hero} can build.${bad?` ${bad} planned item${bad>1?"s are":" is"} not in the pool.`:""}`:"Pick your hero to show only the antiques you can build.";
+}
 function render(){
+  heroUI();
   const q=$("pq").value.trim().toLowerCase();
-  $("pg").innerHTML=ALL.map(o=>`<button class=pick data-add="${o.n}" aria-pressed="${S.plan.includes(o.n)}" ${q&&!o.n.toLowerCase().includes(q)?"hidden":""}>${img(o.i,o.n)}<span>${o.n}<small>${o.k} · ${g(o.c)}g</small></span></button>`).join("");
+  $("pg").innerHTML=ALL.map(o=>`<button class=pick data-add="${o.n}" aria-pressed="${S.plan.includes(o.n)}" ${(q&&!o.n.toLowerCase().includes(q))||!canMake(S.hero,o.n)?"hidden":""}>${img(o.i,o.n)}<span>${o.n}<small>${o.k} · ${g(o.c)}g</small></span></button>`).join("");
   $("plan").innerHTML=S.plan.length?S.plan.map(card).join(""):`<p class=none>Nothing planned yet. Add items above.</p>`;
   const acc={};S.plan.forEach(n=>flat(n,qty(n),S.mode=="full"?9:1,n,acc,true));
   const ks=Object.keys(acc),parts=ks.filter(k=>!acc[k].scroll),sc=ks.filter(k=>acc[k].scroll);
@@ -109,7 +119,8 @@ document.addEventListener("click",e=>{
 });
 document.addEventListener("change",e=>{
   const t=e.target;
-  if(t.dataset.ks){t.dataset.ks.split("|").forEach(k=>S.owned[k]=t.checked)}
+  if(t.id=="hs"){S.hero=t.value}
+  else if(t.dataset.ks){t.dataset.ks.split("|").forEach(k=>S.owned[k]=t.checked)}
   else if(t.dataset.o){S.opt[t.dataset.o]=+t.value}
   else return;
   saveS();render();

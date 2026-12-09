@@ -41,6 +41,35 @@ const B={"Sange":"Ogre Axe+Belt of Strength+Recipe","Yasha":"Blade of Alacrity+B
 const LOOK={...B};
 C.forEach(c=>LOOK[c[0]]=c[4]);
 A.forEach(a=>{if(a[0]=="Vambrace")LOOK[a[0]]=a[4]});
+const POOLS={
+ "Book of the Dead":"Arc Warden, Crystal Maiden, Dark Seer, Dazzle, Hoodwink, Invoker, Keeper of the Light, Largo, Lina, Muerta, Oracle, Snapfire, Techies, Timbersaw, Venomancer, Void Spirit",
+ "Devil's Will":"Crystal Maiden, Invoker, Keeper of the Light, Lina, Oracle, Techies, Timbersaw, Void Spirit",
+ "Spell Prism":"Arc Warden, Axe, Crystal Maiden, Dark Seer, Dazzle, Gyrocopter, Hoodwink, Invoker, Keeper of the Light, Kez, Kunkka, Largo, Legion Commander, Lina, Marci, Mars, Mirana, Muerta, Oracle, Snapfire, Sniper, Spirit Breaker, Techies, Timbersaw, Troll Warlord, Ursa, Venomancer, Void Spirit, Windranger",
+ "Timeless Relic":"Arc Warden, Axe, Crystal Maiden, Dark Seer, Dazzle, Gyrocopter, Hoodwink, Invoker, Keeper of the Light, Kunkka, Largo, Lina, Mars, Mirana, Muerta, Oracle, Snapfire, Sniper, Spirit Breaker, Techies, Timbersaw, Venomancer, Void Spirit",
+ "Telescope":"Crystal Maiden, Dazzle, Hoodwink, Invoker, Keeper of the Light, Largo, Lina, Muerta, Oracle, Snapfire, Sniper, Techies, Venomancer",
+ "Wand of the Brine":"Crystal Maiden, Dark Seer, Dazzle, Hoodwink, Keeper of the Light, Largo, Lina, Muerta, Oracle, Snapfire, Techies, Venomancer, Void Spirit",
+ "Force Boots":"Arc Warden, Crystal Maiden, Dark Seer, Dazzle, Hoodwink, Invoker, Keeper of the Light, Largo, Lina, Mirana, Oracle, Snapfire, Techies, Timbersaw, Venomancer",
+ "Trickster Cloak":"Crystal Maiden, Dark Seer, Dazzle, Hoodwink, Keeper of the Light, Largo, Mirana, Oracle, Snapfire, Spirit Breaker, Techies, Timbersaw, Venomancer, Windranger",
+ "Elven Tunic":"Axe, Gyrocopter, Kez, Legion Commander, Lina, Marci, Mars, Mirana, Sniper, Spirit Breaker, Troll Warlord, Ursa, Void Spirit",
+ "Giant's Ring":"Axe, Dark Seer, Kunkka, Largo, Legion Commander, Marci, Mars, Snapfire, Spirit Breaker, Techies, Timbersaw, Troll Warlord, Ursa, Venomancer",
+ "Minotaur Horn":"Axe, Dark Seer, Kunkka, Legion Commander, Marci, Mars, Spirit Breaker, Timbersaw",
+ "Treads of Ermacor":"Arc Warden, Axe, Gyrocopter, Hoodwink, Invoker, Kez, Kunkka, Legion Commander, Lina, Marci, Mars, Mirana, Muerta, Snapfire, Sniper, Troll Warlord, Ursa, Void Spirit, Windranger",
+ "Trident":"Arc Warden, Invoker, Keeper of the Light, Kez, Mirana, Oracle, Spirit Breaker, Techies, Venomancer, Void Spirit, Windranger",
+ "Ballista":"Arc Warden, Gyrocopter, Hoodwink, Invoker, Lina, Mirana, Muerta, Snapfire, Sniper, Troll Warlord, Venomancer, Windranger",
+ "Khanda":"Arc Warden, Hoodwink, Largo, Lina, Oracle, Sniper",
+ "Paladin Sword":"Arc Warden, Axe, Crystal Maiden, Dark Seer, Gyrocopter, Invoker, Keeper of the Light, Kez, Kunkka, Largo, Legion Commander, Lina, Marci, Mars, Mirana, Muerta, Oracle, Snapfire, Sniper, Spirit Breaker, Timbersaw, Troll Warlord, Ursa, Venomancer, Void Spirit, Windranger",
+ "Penta-Edged Sword":"Axe, Kez, Kunkka, Legion Commander, Marci, Mars, Troll Warlord, Ursa",
+ "Prince's Knife":"Arc Warden, Gyrocopter, Hoodwink, Kez, Marci, Muerta, Spirit Breaker, Void Spirit, Windranger",
+ "Slippers of the Abyss":"Gyrocopter, Kez, Kunkka, Legion Commander, Lina, Marci, Mirana, Muerta, Snapfire, Sniper, Spirit Breaker, Troll Warlord, Ursa, Venomancer, Void Spirit, Windranger",
+ "Watcher's Gaze":"Arc Warden, Hoodwink, Kez, Kunkka, Legion Commander, Snapfire, Sniper, Troll Warlord, Ursa, Windranger",
+ "Havoc Hammer":"Axe, Dark Seer, Kunkka, Largo, Legion Commander, Mars, Snapfire, Spirit Breaker, Techies, Timbersaw",
+ "Vambrace":"Crystal Maiden, Dark Seer"
+};
+// hero -> antiques: which heroes can build which antique (pool data; sub-recipes follow the antique they upgrade into)
+const POOL={};Object.entries(POOLS).forEach(([a,hs])=>POOL[a]=new Set(hs.split(", ")));
+const HEROES=[...new Set(Object.values(POOLS).flatMap(v=>v.split(", ")))].sort();
+const heroCount=h=>Object.keys(POOL).filter(a=>POOL[a].has(h)).length;
+const canMake=(h,n)=>{if(!h)return true;const c=C.find(x=>x[0]==n),k=c?c[2]:n;return !POOL[k]||POOL[k].has(h)};
 const g=n=>n.toLocaleString("en-US");
 const ph=n=>`<span class=ph>${n[0]}</span>`;
 const loc=s=>"images/"+s.slice(U.length).replace(/\//g,"_");
@@ -52,6 +81,6 @@ const ALTS=n=>(AR[n]||LOOK[n]||"").split("|").filter(Boolean);
 const REC=(n,o=0)=>{const a=ALTS(n);return a[o]||a[0]||""};
 const isScroll=p=>p=="Recipe"||/^R\d+$/.test(p);
 const COST={};A.forEach(a=>COST[a[0]]=a[2]);C.forEach(c=>COST[c[0]]=c[1]);
-let S={plan:[],qty:{},opt:{},owned:{},open:{},mode:"full"};
+let S={plan:[],qty:{},opt:{},owned:{},open:{},hero:"",mode:"full"};
 try{S={...S,...JSON.parse(localStorage.getItem("mom-plan")||"{}")};S.plan=S.plan.filter(n=>COST[n])}catch(e){}
 const saveS=()=>{try{localStorage.setItem("mom-plan",JSON.stringify(S))}catch(e){}};

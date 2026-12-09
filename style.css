@@ -135,3 +135,11 @@ span.chev{display:inline-block}
 .tnode .own input{flex:none;width:17px;height:17px;margin:0;padding:0;accent-color:var(--teal);cursor:pointer}
 .tnode.done .ic{opacity:.45}.tnode.done .lb{text-decoration:line-through;opacity:.6}
 @media (max-width:520px){.tnode{width:68px}.tnode .ic{width:56px;height:42px}.tnode.root{width:84px}.tnode.root .ic{width:72px;height:54px}}
+
+/* ---- hero filter (planner) ---- */
+.herobar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 10px;padding:10px 12px;background:var(--card);border:1px solid var(--gold);border-radius:10px}
+.herobar label{font-weight:700;color:var(--gold)}
+.herobar select{margin:0;min-width:200px;font-size:1rem;padding:6px 10px}
+.herobar .hn{color:var(--mute);font-size:.84rem;flex:1 1 220px}
+.pc.nomake{border-color:var(--red)}
+.pc .warn{margin:0 0 10px;padding:6px 10px;background:rgba(214,58,74,.18);border:1px solid var(--red);border-radius:6px;font-size:.84rem}
