@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Midway of Madness: Antique Recipes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Karla:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="awning" aria-hidden="true"></div>
+<header>
+  <h1>Midway of Madness<br>Antique Recipes</h1>
+  <p>Every antique in Dota 2's Dark Carnival co-op mode: what to buy, what it merges into, and what it does. Tap a card for stats and abilities.</p>
+  <ul class="stats">
+    <li><b>22</b>antiques in hero pools</li>
+    <li><b>21</b>needed for "build every antique"</li>
+    <li><b>7</b>sub-recipes</li>
+    <li><b>29</b>heroes in the mode files</li>
+  </ul>
+</header>
+<div class="bar"><div>
+  <input id="q" type="search" placeholder="Search antiques or components (e.g. Kaya)" aria-label="Search">
+  <button data-s="cost" aria-pressed="false">Cost</button>
+  <button data-s="pool" aria-pressed="false">Hero pool</button>
+  <button data-s="name" aria-pressed="true">A–Z</button>
+  <button id="tog">Expand all</button>
+  <a id="pb" class="btn" href="planner.html">Open planner (0) →</a>
+</div></div>
+<main>
+  <h2>Antiques</h2>
+  <p class="sub">Gold cost is the total shown in the shop. "+ Recipe" is the scroll you pay for at the shop.</p>
+  <div class="grid" id="a"></div>
+  <h2>Sub-recipes</h2>
+  <p class="sub">Intermediate pieces you build on the way. Tap any dotted-underline component, here or in an antique, to see how it is built.</p>
+  <div class="grid" id="c"></div>
+</main>
+<dialog id="d" aria-label="Component recipe"></dialog>
+<footer>
+  Data from <a href="https://esports.ru/dota-2/wiki/vse-relikvii-balagana-bezumiya-v-dota-2/">Esports.ru's antique wiki</a> (updated 7 Dec 2026). Prices exclude discounts. Basic shop items are shown without prices because patch 7.42 rescaled the economy; check the in-game shop for exact figures. Item images are read from the local <code>images/</code> folder (run <code>download_images.py</code> once to fill it) and fall back to that site when a file is missing. Which antiques a hero can build depends on their own pool (7–14 each); this page shows pool size only.
+</footer>
+<script src="data.js"></script>
+<script src="hover.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antique Planner · Midway of Madness</title>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Karla:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="awning" aria-hidden="true"></div>
+<header>
+  <p><a class="back" href="index.html">← Back to recipes</a></p>
+  <h1>Antique Planner</h1>
+  <p>Pick the antiques you want, then work through the build tree. Click an item to open its components (click a component that has its own recipe to open that too). Tick the corner box when you own a part; ticking a built item marks everything inside it. Hover an antique to see its stats and abilities.</p>
+</header>
+<main class="pg">
+  <section>
+    <details class="picker" id="pk" open>
+      <summary>Add items</summary>
+      <input id="pq" type="search" placeholder="Filter (e.g. Kaya)" aria-label="Filter items">
+      <div class="pickgrid" id="pg"></div>
+    </details>
+    <h2>Build tree</h2>
+    <div id="plan"></div>
+  </section>
+  <aside class="shop" id="shop" aria-label="Shopping list"></aside>
+</main>
+<script src="data.js"></script>
+<script src="hover.js"></script>
+<script src="planner.js"></script>
+</body>
+</html>
