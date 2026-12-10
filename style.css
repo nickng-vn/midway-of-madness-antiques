@@ -150,3 +150,7 @@ span.chev{display:inline-block}
 button.hc{cursor:pointer}button.hc:hover{border-color:var(--teal);color:var(--teal)}
 .hc.me{background:var(--teal);border-color:var(--teal);color:#1b0f24;font-weight:700}
 .hl{margin:0 0 8px}.hl summary{cursor:pointer;font-size:.85rem;color:var(--teal)}
+
+/* no +/- badge: the icon itself toggles; an opened item gets a teal ring instead */
+.tnode.opened .ic{box-shadow:0 0 0 2px var(--teal)}
+.tnode.root.opened .ic{box-shadow:0 0 0 2px var(--gold)}

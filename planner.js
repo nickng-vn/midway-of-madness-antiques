@@ -23,7 +23,7 @@ function tnode(o){
   const attrs=o.kids?`data-t="${o.path}" role=button tabindex=0 aria-expanded="${!!o.open}"`:`data-lk="${o.keys.join("|")}" role=button tabindex=0`;
   return `<div class="${cls}" ${attrs}${o.hn?` data-hn="${o.hn}"`:""} title="${o.name}${o.note?" · "+o.note:""}${o.kids?(o.open?" (click to collapse)":" (click to see components)"):" (click to mark as owned)"}">
 <label class=own title="I have this"><input type=checkbox data-ks="${o.keys.join("|")}" data-st="${st}" ${st=="all"?"checked":""} aria-label="Have ${o.name}"></label>
-<span class=ic>${img(o.img,o.name)}${o.mult>1?`<b class=mult>×${o.mult}</b>`:""}${o.kids?`<i class=ex aria-hidden=true>${o.open?"−":"+"}</i>`:""}</span>
+<span class=ic>${img(o.img,o.name)}${o.mult>1?`<b class=mult>×${o.mult}</b>`:""}</span>
 <span class=lb>${o.name}${o.note?`<small>${o.note}</small>`:""}</span></div>`;
 }
 function tree(n,mult,path,isTop){
