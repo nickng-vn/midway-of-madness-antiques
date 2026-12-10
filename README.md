@@ -9,7 +9,7 @@
 2. Open `index.html` in a browser.
 
 - `index.html`: recipes. Hover a big antique card (desktop) to see its stats and abilities in a side panel; click a card to expand it. Press "+ Plan" on any antique or sub-recipe.
-- `planner.html`: graphical build tree (antique on top, lines down to its components). Click an item to expand its components, click a component with its own recipe to expand that too; "Expand all" / "Collapse all" per item. Tick the corner box for parts you own. Hover an antique for its stats and abilities. Choose your hero at the top ("I'm playing") to list only the antiques that hero can build; the choice is remembered. Also quantities, build options and an aggregated shopping list.
+- `planner.html`: graphical build tree (antique on top, lines down to its components). Click an item to expand its components, click a component with its own recipe to expand that too; "Expand all" / "Collapse all" per item. Tick the corner box for parts you own. Hover an antique for its stats and abilities. Choose your hero at the top ("I'm playing") to list only the antiques that hero can build; the choice is remembered. To go the other way, every antique card (recipes page and planner) lists the heroes who can build it; clicking a hero name in the planner switches the hero filter to that hero. Also quantities, build options and an aggregated shopping list.
 
 The plan is stored in the browser (localStorage) and shared by both pages. Chrome and Edge share it between local files.
 If your plan doesn't carry over (Firefox treats each local file separately), run `python3 -m http.server` in this folder

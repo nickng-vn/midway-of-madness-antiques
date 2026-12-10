@@ -143,3 +143,10 @@ span.chev{display:inline-block}
 .herobar .hn{color:var(--mute);font-size:.84rem;flex:1 1 220px}
 .pc.nomake{border-color:var(--red)}
 .pc .warn{margin:0 0 10px;padding:6px 10px;background:rgba(214,58,74,.18);border:1px solid var(--red);border-radius:6px;font-size:.84rem}
+
+/* ---- heroes who can build an antique ---- */
+.hchips{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 8px}
+.hc{font:inherit;font-size:.76rem;padding:2px 9px;border-radius:999px;background:#2a1637;border:1px solid var(--line);color:var(--ink)}
+button.hc{cursor:pointer}button.hc:hover{border-color:var(--teal);color:var(--teal)}
+.hc.me{background:var(--teal);border-color:var(--teal);color:#1b0f24;font-weight:700}
+.hl{margin:0 0 8px}.hl summary{cursor:pointer;font-size:.85rem;color:var(--teal)}

@@ -69,6 +69,7 @@ const POOLS={
 const POOL={};Object.entries(POOLS).forEach(([a,hs])=>POOL[a]=new Set(hs.split(", ")));
 const HEROES=[...new Set(Object.values(POOLS).flatMap(v=>v.split(", ")))].sort();
 const heroCount=h=>Object.keys(POOL).filter(a=>POOL[a].has(h)).length;
+const heroesFor=n=>{const c=C.find(x=>x[0]==n),k=c?c[2]:n;return POOL[k]?[...POOL[k]].sort():[]};
 const canMake=(h,n)=>{if(!h)return true;const c=C.find(x=>x[0]==n),k=c?c[2]:n;return !POOL[k]||POOL[k].has(h)};
 const g=n=>n.toLocaleString("en-US");
 const ph=n=>`<span class=ph>${n[0]}</span>`;
@@ -81,6 +82,6 @@ const ALTS=n=>(AR[n]||LOOK[n]||"").split("|").filter(Boolean);
 const REC=(n,o=0)=>{const a=ALTS(n);return a[o]||a[0]||""};
 const isScroll=p=>p=="Recipe"||/^R\d+$/.test(p);
 const COST={};A.forEach(a=>COST[a[0]]=a[2]);C.forEach(c=>COST[c[0]]=c[1]);
-let S={plan:[],qty:{},opt:{},owned:{},open:{},hero:"",mode:"full"};
+let S={plan:[],qty:{},opt:{},owned:{},open:{},hero:"",hl:{},mode:"full"};
 try{S={...S,...JSON.parse(localStorage.getItem("mom-plan")||"{}")};S.plan=S.plan.filter(n=>COST[n])}catch(e){}
 const saveS=()=>{try{localStorage.setItem("mom-plan",JSON.stringify(S))}catch(e){}};

@@ -60,12 +60,13 @@ addEventListener("resize",drawLines);
 function card(n){
   const q=qty(n),alts=ALTS(n),acc={};flat(n,q,9,n,acc,true);
   const ks=Object.keys(acc),on=ks.filter(k=>S.owned[k]).length;
-  const no=!canMake(S.hero,n);
+  const no=!canMake(S.hero,n),hs=heroesFor(n);
   return `<article class="pc${no?" nomake":""}">${no?`<p class=warn>Not in ${S.hero}'s antique pool: ${S.hero} can't build this.</p>`:""}<header data-hn="${n}">${img(icon(n),n)}<div class=ti><h3>${n}</h3><span class=cost>${g(COST[n]*q)} gold${q>1?` · ${q} × ${g(COST[n])}`:""}</span></div>
   <div class=qty><button data-q="${n}" data-d="-1" aria-label="Fewer ${n}">−</button><output>${q}</output><button data-q="${n}" data-d="1" aria-label="More ${n}">+</button></div>
   <button class=rm data-rm="${n}" aria-label="Remove ${n}">✕</button></header>
   ${alts.length>1?`<label class=opt>Build option <select data-o="${n}">${alts.map((a,i)=>`<option value=${i} ${i==opt(n)?"selected":""}>${a.split("+").map(p=>/^R\d/.test(p)?"Recipe "+g(+p.slice(1)):p).join(" + ")}</option>`).join("")}</select></label>`:""}
   <p class=prog><progress max=${ks.length} value=${on}></progress><span>${on}/${ks.length} collected</span></p>
+  <details class=hl data-hl="${n}" ${S.hl&&S.hl[n]?"open":""}><summary>Heroes who can build this (${hs.length})</summary><div class=hchips>${hs.map(h=>`<button class="hc${h==S.hero?" me":""}" data-hero="${h}" title="Filter the planner for ${h}">${h}</button>`).join("")}</div></details>
   <div class=tb><button data-ex="${n}">Expand all</button><button data-co="${n}">Collapse all</button><span>Click an item to show its components</span></div>
   <div class=org><ul class=oroot>${tree(n,q,n,true)}</ul></div></article>`;
 }
@@ -105,6 +106,7 @@ document.addEventListener("click",e=>{
   if(x=$c("[data-add]")){const n=x.dataset.add;S.plan=S.plan.includes(n)?S.plan.filter(v=>v!=n):[...S.plan,n]}
   else if(x=$c("[data-rm]")){S.plan=S.plan.filter(v=>v!=x.dataset.rm)}
   else if(x=$c("[data-q]")){const n=x.dataset.q;S.qty[n]=Math.min(9,Math.max(1,qty(n)+ +x.dataset.d))}
+  else if(x=$c("[data-hero]")){S.hero=x.dataset.hero}
   else if($c(".own"))return;   // the checkbox has its own change handler
   else if(x=$c("[data-t]")){const p=x.dataset.t;S.open=S.open||{};if(S.open[p])delete S.open[p];else S.open[p]=1}
   else if(x=$c("[data-lk]")){const ks=x.dataset.lk.split("|"),all=ks.every(k=>S.owned[k]);ks.forEach(k=>S.owned[k]=!all)}
@@ -129,6 +131,7 @@ document.addEventListener("keydown",e=>{
   if(e.key!="Enter"&&e.key!=" ")return;
   const t=e.target.closest&&e.target.closest(".tnode");if(t&&e.target===t){e.preventDefault();t.click()}
 });
+$("plan").addEventListener("toggle",e=>{const d=e.target;if(d.dataset&&d.dataset.hl){S.hl=S.hl||{};if(d.open)S.hl[d.dataset.hl]=1;else delete S.hl[d.dataset.hl];saveS()}},true);
 attachHover($("plan"),{anchor:el=>el.closest(".pc")||el});
 attachHover($("pg"));
 $("pq").oninput=render;
