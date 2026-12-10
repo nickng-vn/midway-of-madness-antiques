@@ -13,9 +13,9 @@ function card(o){
 <summary><div class=top>${img(o.icon,o.name)}<div><h3>${o.name}${o.tag?`<span class=tag>${o.tag}</span>`:""}</h3><span class=cost>${g(o.cost)} gold</span></div><button class=add data-p="${o.name}" aria-pressed="false">+ Plan</button></div>
 ${recipe(o.recipe)}
 <div class=pool>${o.poolText}${o.pct!=null?`<i><b style="width:${o.pct}%"></b></i>`:""}</div></summary>
-<div class=body><h4>Heroes who can build this (${o.heroes.length})</h4>${o.heroes.length==HEROES.length?`<p>All ${HEROES.length} heroes</p>`:`<div class=hchips>${o.heroes.map(h=>`<span class=hc>${h}</span>`).join("")}</div>`}<h4>Stats</h4><ul>${o.stats.split("; ").map(s=>`<li>${s}</li>`).join("")}</ul>${o.desc?`<h4>Abilities</h4><p>${o.desc}</p>`:""}</div></details>`;
+<div class=body><h4>Heroes who can build this (${o.heroes.length})</h4>${o.heroes.length==HEROES.length?`<p>All ${HEROES.length} heroes</p>`:heroGroups(o.name).map(gr=>`${gr.label?`<h5>${gr.label} (${gr.heroes.length})</h5>`:""}<div class=hchips>${gr.heroes.map(h=>`<span class=hc>${h}</span>`).join("")}</div>`).join("")}<h4>Stats</h4><ul>${o.stats.split("; ").map(s=>`<li>${s}</li>`).join("")}</ul>${o.desc?`<h4>Abilities</h4><p>${o.desc}</p>`:""}</div></details>`;
 }
-const AD=A.map(a=>({heroes:heroesFor(a[0]),name:a[0],icon:U+a[1],cost:a[2],pool:a[3],recipe:a[4],stats:a[5],desc:a[6],pct:a[3]/29*100,hn:1,poolText:`In the pools of ${a[3]} of 29 heroes`,tag:a[0]=="Trident"?"not in achievement":""}));
+const AD=A.map(a=>({heroes:heroesFor(a[0]),name:a[0],icon:U+a[1],cost:a[2],pool:a[3],recipe:a[4],stats:a[5],desc:a[6],pct:a[3]/29*100,hn:1,poolText:a[0]=="Vambrace"?`Buildable by ${a[3]} of 29 heroes (${a[3]-2} as a step to Treads of Ermacor, 2 on its own)`:`In the pools of ${a[3]} of 29 heroes`,tag:a[0]=="Trident"?"not in achievement":""}));
 const CD=C.map(c=>({heroes:heroesFor(c[0]),name:c[0],icon:src(c[0]),cost:c[1],pool:c[3],recipe:c[4],stats:c[5],desc:c[6],pct:null,poolText:`Upgrades into ${c[2]} (${c[3]} heroes)`,id:"c-"+c[0].replace(/\W/g,"")}));
 let sort="name",all=[...AD,...CD];
 function draw(){

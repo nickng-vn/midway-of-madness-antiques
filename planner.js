@@ -66,7 +66,7 @@ function card(n){
   <button class=rm data-rm="${n}" aria-label="Remove ${n}">✕</button></header>
   ${alts.length>1?`<label class=opt>Build option <select data-o="${n}">${alts.map((a,i)=>`<option value=${i} ${i==opt(n)?"selected":""}>${a.split("+").map(p=>/^R\d/.test(p)?"Recipe "+g(+p.slice(1)):p).join(" + ")}</option>`).join("")}</select></label>`:""}
   <p class=prog><progress max=${ks.length} value=${on}></progress><span>${on}/${ks.length} collected</span></p>
-  <details class=hl data-hl="${n}" ${S.hl&&S.hl[n]?"open":""}><summary>Heroes who can build this (${hs.length})</summary><div class=hchips>${hs.map(h=>`<button class="hc${h==S.hero?" me":""}" data-hero="${h}" title="Filter the planner for ${h}">${h}</button>`).join("")}</div></details>
+  <details class=hl data-hl="${n}" ${S.hl&&S.hl[n]?"open":""}><summary>Heroes who can build this (${hs.length})</summary>${heroGroups(n).map(gr=>`${gr.label?`<h5>${gr.label} (${gr.heroes.length})</h5>`:""}<div class=hchips>${gr.heroes.map(h=>`<button class="hc${h==S.hero?" me":""}" data-hero="${h}" title="Filter the planner for ${h}">${h}</button>`).join("")}</div>`).join("")}</details>
   <div class=tb><button data-ex="${n}">Expand all</button><button data-co="${n}">Collapse all</button><span>Click an item to show its components</span></div>
   <div class=org><ul class=oroot>${tree(n,q,n,true)}</ul></div></article>`;
 }

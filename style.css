@@ -154,3 +154,5 @@ button.hc{cursor:pointer}button.hc:hover{border-color:var(--teal);color:var(--te
 /* no +/- badge: the icon itself toggles; an opened item gets a teal ring instead */
 .tnode.opened .ic{box-shadow:0 0 0 2px var(--teal)}
 .tnode.root.opened .ic{box-shadow:0 0 0 2px var(--gold)}
+.body h5,.hl h5{margin:8px 0 2px;font-size:.8rem;font-weight:600;color:var(--gold)}
+#hp .gl{margin-top:6px;font-size:.82rem;color:var(--gold)}

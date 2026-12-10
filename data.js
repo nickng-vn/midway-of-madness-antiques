@@ -21,7 +21,7 @@ const A=[
 ["Elven Tunic","2026/04/elven-tunic.jpg",5500,13,"Pelt of the Old Wolf+Hyperstone+Talisman of Evasion+R500","+6 armor; +30 move speed; +30% evasion; +60 attack speed","Needs two Talisman of Evasion in total, because the Pelt of the Old Wolf contains one."],
 ["Telescope","2026/04/telescope.jpg",5675,13,"Keen Optic+Aether Lens+Ultimate Orb","+325 mana; +4 mana regen; +20 intelligence; +15 agility; +15 strength; +150 spell range","Passive, Prescient Aura: allies within 1200 units get +150 cast range, and ranged allies +150 attack range. No recipe scroll needed."],
 ["Trickster Cloak","2026/04/trickster-cloak.jpg",5925,14,"Solar Crest+Glimmer Cape+R1200","+10 armor; +35 move speed; +25% magic resistance; +225 HP; +225 mana","Active, Glimmering Crest: you and an ally get +5.5 armor, +60 attack speed, +25% move speed and a 550 damage barrier for 7s. After 0.5s you turn invisible and gain +20 move speed while unseen."],
-["Vambrace","2026/04/vambrace.jpg",2000,2,"Bracer+Bracer+R990|Null Talisman+Null Talisman+R990|Wraith Band+Wraith Band+R990","+15 chosen attribute; +10 to the other two","Active, Switch Attributes: strength gives +175 HP and +3 regen, agility +6 armor and +20 attack speed, intelligence +10% max mana and +3 mana regen. Also a part of Treads of Ermacor. Only in the Crystal Maiden and Dark Seer pools."],
+["Vambrace","2026/04/vambrace.jpg",2000,21,"Bracer+Bracer+R990|Null Talisman+Null Talisman+R990|Wraith Band+Wraith Band+R990","+15 chosen attribute; +10 to the other two","Active, Switch Attributes: strength gives +175 HP and +3 regen, agility +6 armor and +20 attack speed, intelligence +10% max mana and +3 mana regen. Also a required part of Treads of Ermacor: heroes who can upgrade into Treads build Vambrace on the way. Crystal Maiden and Dark Seer can build Vambrace but cannot upgrade it to Treads."],
 ["Devil's Will","2026/12/imgi_92_devils-will-88.jpg",8500,8,"Dagon V+R1100","+11 all attributes; +250 HP; +475 mana; +210 cast range","Active, Energy Burst: 900 magic damage. 12s cooldown, 220 mana. Passive, Profane Power: killing captains with Energy Burst permanently upgrades it (+100 damage, +30 range per level; 1 captain for the first level, one more each time). Needs Dagon level 5."],
 ["Book of the Dead","2025/02/demonicon.png",6450,16,"Necronomicon III+R1250","+35 strength; +45 intelligence","Active, Greater Demonic Summoning: summons 2 demon warriors and 2 archers for 65s. Warriors burn mana, archers dispel and slow and give a move speed aura. 30s cooldown, 150 mana. Needs Necronomicon level 3."],
 ["Prince's Knife","2026/12/imgi_96_princes-knife-88.jpg",4700,9,"Falcon Blade+Mage Slayer+R750","+200 HP; +18% magic resistance; +5.5 HP regen; +4.3 mana regen; +26 damage","Passive, Hex: every 10s the next attack turns enemies into critters for 1.5s (control-immune targets take 200 magic damage instead). Passive, Mage Slayer: attacks deal 35 magic damage per second for 3s."],
@@ -63,13 +63,21 @@ const POOLS={
  "Slippers of the Abyss":"Gyrocopter, Kez, Kunkka, Legion Commander, Lina, Marci, Mirana, Muerta, Snapfire, Sniper, Spirit Breaker, Troll Warlord, Ursa, Venomancer, Void Spirit, Windranger",
  "Watcher's Gaze":"Arc Warden, Hoodwink, Kez, Kunkka, Legion Commander, Snapfire, Sniper, Troll Warlord, Ursa, Windranger",
  "Havoc Hammer":"Axe, Dark Seer, Kunkka, Largo, Legion Commander, Mars, Snapfire, Spirit Breaker, Techies, Timbersaw",
- "Vambrace":"Crystal Maiden, Dark Seer"
+ "Vambrace":"Arc Warden, Axe, Crystal Maiden, Dark Seer, Gyrocopter, Hoodwink, Invoker, Kez, Kunkka, Legion Commander, Lina, Marci, Mars, Mirana, Muerta, Snapfire, Sniper, Troll Warlord, Ursa, Void Spirit, Windranger"
 };
 // hero -> antiques: which heroes can build which antique (pool data; sub-recipes follow the antique they upgrade into)
 const POOL={};Object.entries(POOLS).forEach(([a,hs])=>POOL[a]=new Set(hs.split(", ")));
 const HEROES=[...new Set(Object.values(POOLS).flatMap(v=>v.split(", ")))].sort();
 const heroCount=h=>Object.keys(POOL).filter(a=>POOL[a].has(h)).length;
 const heroesFor=n=>{const c=C.find(x=>x[0]==n),k=c?c[2]:n;return POOL[k]?[...POOL[k]].sort():[]};
+// Who can build n, split into labelled groups (Vambrace has two: with / without the Treads upgrade)
+const heroGroups=n=>{
+  const all=heroesFor(n);
+  if(n!="Vambrace")return [{label:"",heroes:all}];
+  const up=heroesFor("Treads of Ermacor");
+  return [{label:"Can build Vambrace and upgrade it into Treads of Ermacor",heroes:all.filter(h=>up.includes(h))},
+          {label:"Can build Vambrace only (cannot upgrade it to Treads of Ermacor)",heroes:all.filter(h=>!up.includes(h))}];
+};
 const canMake=(h,n)=>{if(!h)return true;const c=C.find(x=>x[0]==n),k=c?c[2]:n;return !POOL[k]||POOL[k].has(h)};
 const g=n=>n.toLocaleString("en-US");
 const ph=n=>`<span class=ph>${n[0]}</span>`;

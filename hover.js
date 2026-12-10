@@ -18,7 +18,7 @@
   function show(el,anchor){
     const o=byName[el.dataset.hn];if(!o)return hide();
     cur=el;const hs=heroesFor(o.name);
-    HP.innerHTML=`<div class=hd>${img(o.icon,o.name)}<div><h3>${o.name}</h3><span class=cost>${g(o.cost)} gold</span></div></div><h4>Stats</h4><ul>${o.stats.split("; ").map(s=>`<li>${s}</li>`).join("")}</ul>${o.desc?`<h4>Abilities</h4><p>${o.desc}</p>`:""}<h4>Heroes who can build it (${hs.length})</h4><p>${hs.length==HEROES.length?"All "+HEROES.length+" heroes":hs.join(", ")}</p>`;
+    HP.innerHTML=`<div class=hd>${img(o.icon,o.name)}<div><h3>${o.name}</h3><span class=cost>${g(o.cost)} gold</span></div></div><h4>Stats</h4><ul>${o.stats.split("; ").map(s=>`<li>${s}</li>`).join("")}</ul>${o.desc?`<h4>Abilities</h4><p>${o.desc}</p>`:""}<h4>Heroes who can build it (${hs.length})</h4>${hs.length==HEROES.length?"<p>All "+HEROES.length+" heroes</p>":heroGroups(o.name).map(gr=>`${gr.label?`<p class=gl>${gr.label} (${gr.heroes.length}):</p>`:""}<p>${gr.heroes.join(", ")}</p>`).join("")}`;
     place(anchor);HP.classList.add("on");
   }
   window.hideHover=hide;
