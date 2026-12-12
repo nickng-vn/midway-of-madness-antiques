@@ -75,11 +75,11 @@ function srow(e,k){
 }
 function heroUI(){
   const hs=$("hs");
-  if(!hs.options.length)hs.innerHTML=`<option value="">All heroes</option>`+HEROES.map(h=>`<option value="${h}">${h} (${heroCount(h)} antiques)</option>`).join("");
+  if(!hs.options.length)hs.innerHTML=`<option value="">All heroes</option>`+HEROES.map(h=>`<option value="${h}">${h} (${UNKNOWN.has(h)?"pool not published yet":heroCount(h)+" antiques"})</option>`).join("");
   if(!HEROES.includes(S.hero))S.hero="";
   hs.value=S.hero;
   const n=ALL.filter(o=>canMake(S.hero,o.n)).length,bad=S.plan.filter(x=>!canMake(S.hero,x)).length;
-  $("hn").textContent=S.hero?`Showing ${n} of ${ALL.length} items ${S.hero} can build.${bad?` ${bad} planned item${bad>1?"s are":" is"} not in the pool.`:""}`:"Pick your hero to show only the antiques you can build.";
+  $("hn").textContent=UNKNOWN.has(S.hero)?`${S.hero} is new: its antique pool hasn't been published yet, so every antique is shown. Check the in-game Learn tab for what it can really build.`:S.hero?`Showing ${n} of ${ALL.length} items ${S.hero} can build.${bad?` ${bad} planned item${bad>1?"s are":" is"} not in the pool.`:""}`:"Pick your hero to show only the antiques you can build.";
 }
 function render(){
   heroUI();
